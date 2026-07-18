@@ -18,13 +18,18 @@ export const meta = {
 //   context:    Optional. Extra paths/notes (PWS excerpts, cheat sheets, meeting minutes).
 // }
 
-if (!args || !args.scope || !args.project) {
+// Normalize args: tolerate the whole args object arriving as a JSON string.
+let A = args
+if (typeof A === 'string') {
+  try { A = JSON.parse(A) } catch (e) { A = { scope: A } }
+}
+if (!A || !A.scope || !A.project) {
   throw new Error('Required args: { scope: "<path or text of AF 332>", project: "<project name>" }')
 }
 
-const slug = args.project.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-const outDir = args.outputDir || `deliverables/${slug}`
-const extraContext = args.context ? `\nAdditional context provided by the user:\n${args.context}` : ''
+const slug = A.project.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const outDir = A.outputDir || `deliverables/${slug}`
+const extraContext = A.context ? `\nAdditional context provided by the user:\n${A.context}` : ''
 
 // ---------------------------------------------------------------- schemas
 
@@ -113,13 +118,13 @@ const PM_VERDICT = {
 // ---------------------------------------------------------------- phase 1: intake
 
 phase('Intake')
-log(`Project Manager opening the file on "${args.project}"`)
+log(`Project Manager opening the file on "${A.project}"`)
 
 const brief = await agent(
   `You are the Project Manager for an Air Force base operations support contract (BOS/civil-engineering style PWS).
 A new work request has arrived. Source (a file path to read, or the raw text itself):
 ---
-${args.scope}
+${A.scope}
 ---
 If that looks like a file path, Read it (and any files referenced next to it). ${extraContext}
 Produce the intake scope brief: restate the work completely, classify it, capture the facility, list every constraint stated or implied, list assumptions you are forced to make, and list open questions the AF 332 leaves ambiguous. Do not guess silently — anything not stated goes in assumptions or openQuestions.`,

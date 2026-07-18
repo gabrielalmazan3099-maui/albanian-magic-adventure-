@@ -1,6 +1,8 @@
 # Deliverable Package Agent Team — Game Plan
 
-A Cowork multi-agent workflow that takes a new **AF Form 332 / scope of work** and produces the full project deliverable package — **Executive Summary, ROM, SOW, RFP, CBP** — through a department-manager review chain, gated by a Program Manager before anything reaches you.
+A Cowork multi-agent workflow that takes a new **AF Form 332 / scope of work** and produces the full project deliverable package — **Executive Summary, ROM (Excel-ready), SOW (Word), RFP, CBP (Contractor Bid Package, one consolidated Word doc)** — through a department-manager review chain, gated by a Program Manager before anything reaches you.
+
+Built for the **MBSS contract** (Kūpono ↔ 15 SPSS): the FP lifecycle (AF332 → SOW in 2 weeks → 3-week RFP window with VNF screening → 3-bid CBP → WRRB → NTP → LOA closeout), the three mandatory lenses (O&M / Environmental / Safety), and your existing kit in Gabe's Downloads (`Projects/ROM Tool/`, `Templates/`, per-project `CLAUDE.md`s) all feed it — see `.claude/contract/CONTRACT_PROFILE.md`.
 
 ## The org chart
 

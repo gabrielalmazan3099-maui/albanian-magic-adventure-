@@ -1,36 +1,57 @@
 ---
 name: deliverable-package
-description: Run the full department-manager team on a new AF Form 332 / scope of work and produce the project deliverable package (Executive Summary, ROM, SOW, RFP, CBP), gated by the Program Manager. Use whenever the user says a new AF 332, work request, or scope of work arrived and wants the deliverable package started.
+description: Run the department-manager team on Duke's rough-draft SOW to produce the SOW+ROM package and RFP (Program-Manager gated); later, complete the CBP from received bids. Use when Duke hands over a rough-draft SOW to develop, or returns vendor bids to finish a CBP. Never expects an AF 332 as input — that is Duke's private trigger.
 ---
 
-# Deliverable Package — AF 332 to full package
+# Deliverable Package — rough SOW → SOW+ROM+RFP; bids → CBP
 
-You are the contract owner's interface to a department-manager agent team. The team does the work; the Program Manager gates it; you hand the finished package to the user.
+You are Duke's interface to a department-manager agent team. The team does the work; the Program Manager gates it; you hand the finished package to Duke.
+
+**The process (matches Duke's real FP lifecycle):**
+- An **AF 332 is Duke's trigger, not a team input** — when one comes to him he starts a **rough-draft SOW** and hands *that* to the team.
+- **Draft stage (default):** the team delivers the **SOW + ROM package first**, then the **RFP** Duke uses to solicit bids, plus a **CBP shell** (structure only, no vendor numbers).
+- Duke solicits bids himself and receives them.
+- **CBP stage:** Duke returns the received bids; the team completes the **CBP**.
 
 ## Steps
 
-1. **Locate the scope.** The user's argument (or message) names the AF 332 / scope of work. It may be:
-   - a local file path — use it directly;
-   - a Google Drive file — load the Drive tools via ToolSearch, download/read the content, and save it to the scratchpad as a text file;
+1. **Locate the input.** Files live in **Google Drive or Gabe's Downloads** (Cowork-visible). The user's message names either a rough-draft SOW (draft stage) or received vendor bids (CBP stage):
+   - a local file path (incl. anything under Gabe's Downloads) — use it directly;
+   - a Google Drive file — load the Drive tools via ToolSearch, read the content, save it to the scratchpad as a text file;
    - pasted text — save it to the scratchpad as a text file.
-   Also gather any obvious supporting context the user has for this project (PWS excerpts, cheat sheets, meeting minutes) and note their paths.
+   Also gather obvious supporting context (the per-project `CLAUDE.md`, prior revisions, meeting minutes) and note their paths. Never treat an AF 332 as the input; if the user only has an AF 332, that's the cue to help draft the rough SOW first.
 
-2. **Confirm the project name.** If the user didn't give one, derive it from the AF 332 (e.g. the work description). Do not ask unless the scope itself is missing.
+2. **Confirm the project name** and **which stage**. Draft stage if they handed a rough SOW; CBP stage if they returned bids (look for a prior `deliverables/<slug>/` package on disk). Don't ask unless genuinely ambiguous.
 
-3. **Run the workflow** (this requires the user having opted into workflows; invoking this skill counts as the ask — the skill exists to run it):
+3. **Run the workflow** (invoking this skill is the opt-in to run it):
 
    ```
+   // Draft stage — SOW + ROM package, then RFP, plus CBP shell:
    Workflow({
      name: 'deliverable-package',
      args: {
-       scope: '<path to the AF 332 text/file>',
+       scope: '<path to the ROUGH-DRAFT SOW>',
        project: '<project name>',
-       context: '<paths/notes for supporting docs, optional>',
+       context: 'Read .claude/contract/CONTRACT_PROFILE.md first. <other paths/notes>',
+     },
+   })
+
+   // CBP stage — run later, once Duke returns the bids he received:
+   Workflow({
+     name: 'deliverable-package',
+     args: {
+       stage: 'cbp',
+       bids: '<path to the received vendor bids>',
+       project: '<same project name>',
+       priorDir: 'deliverables/<slug>',   // where the stage-1 SOW/ROM live
      },
    })
    ```
 
-4. **Write the package.** The workflow returns `documents: [{key, file, text}]`. Write each `text` to its `file` path. Then convert to the owner's required formats (default: yes for a final package, skip for a quick draft): **SOW → Word** (`docx` skill), **ROM → Excel** (`xlsx` skill; if the ROM is embedded in the SOW, image-embed it in the Word doc), **CBP → one consolidated Word doc**, Executive Summary → Word. When running locally in Gabe's Downloads, prefer his `Projects/Templates/` blanks and the `Projects/ROM Tool/` RSMeans estimator (`/rom` skill) for ROM numbers.
+4. **Write the package.** The workflow returns `documents: [{key, file, text}]`. Write each `text` to its `file` path. Then convert to the owner's required formats (default: yes for a final package, skip for a quick draft):
+   - **Draft stage:** **SOW → Word** (`docx` skill), **ROM → Excel** (`xlsx` skill; if the ROM is embedded in the SOW, image-embed it in the Word doc), **RFP → Word**, **Executive Summary → Word**. The **CBP is a shell** here — keep it as the Markdown/Word skeleton; it is not completed until bids come in.
+   - **CBP stage:** **CBP → one consolidated Word doc**, updated **Executive Summary → Word**.
+   When running locally in Gabe's Downloads, prefer his `Projects/Templates/` blanks and the `Projects/ROM Tool/` RSMeans estimator (`/rom` skill) for ROM numbers.
 
 5. **Deliver.** Send the user:
    - the Program Manager's transmittal note (`programManagerTransmittal`) verbatim — that is the Program Manager reporting up;

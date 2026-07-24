@@ -26,9 +26,18 @@ line_number,division,description,uom,unit_cost_hi,national_ohp,type,keywords
 230523303680,23 HVAC,"Cut-in isolation valve, 4"" iron body gate, OS&Y, flanged, tie into existing",Ea.,2122.16,1711.42,RSMEANS,valve isolation gate iron body os&y 4 inch flanged cut-in tie-in
 230505108020,23 HVAC,"Demo & remove existing water chiller, 110-500 ton, selective demolition",Ea.,16926.00,13650.00,RSMEANS,demo remove demolition chiller selective 500 ton
 230523300850,23 HVAC,"Isolation valve, 8"" iron body butterfly, lug type, gear operated",Ea.,1954.54,1576.24,RSMEANS,valve isolation butterfly 8 inch iron body lug gear operated chilled water
+232123100100,23 HVAC,"Pump, base-mounted end-suction centrifugal, chilled/condenser water, 10 HP, installed",Ea.,9500.00,7661.29,NID,pump base mounted end suction centrifugal chilled condenser water 10 hp hydronic
+232123100250,23 HVAC,"Pump, base-mounted end-suction centrifugal, chilled/condenser water, 25 HP, installed",Ea.,16000.00,12903.23,NID,pump base mounted end suction centrifugal chilled condenser water 25 hp hydronic
+232123100050,23 HVAC,"Pump, base-mounted end-suction centrifugal, chilled/condenser water, 5 HP, installed",Ea.,6500.00,5241.94,NID,pump base mounted end suction centrifugal chilled condenser water 5 hp hydronic
+232123100500,23 HVAC,"Pump, base-mounted end-suction centrifugal, chilled/condenser water, 50 HP, installed",Ea.,26000.00,20967.74,NID,pump base mounted end suction centrifugal chilled condenser water 50 hp hydronic
 238126100160,23 HVAC,"Split ductless system, cooling only, single zone, wall mount, 3 ton",Ea.,4600.78,3710.31,RSMEANS,split ductless mini-split system cooling ac wall mount 3 ton condenser
 238333103800,23 HVAC,"Thermostat, line voltage, single pole",Ea.,206.22,166.31,RSMEANS,thermostat control line voltage stat temperature
 236416100290,23 HVAC,"Water chiller, centrifugal, packaged, water cooled, 500 ton",Ea.,354736.84,286078.10,RSMEANS,chiller water centrifugal packaged water cooled 500 ton
+236416200100,23 HVAC,"Water chiller, packaged, water-cooled, 100-ton, installed (condenser-water side separate)",Ea.,135000.00,108870.97,NID,chiller water cooled packaged 100 ton screw condenser
+236416200150,23 HVAC,"Water chiller, packaged, water-cooled, 150-ton, installed (condenser-water side separate)",Ea.,190000.00,153225.81,NID,chiller water cooled packaged 150 ton screw condenser
+236416200030,23 HVAC,"Water chiller, packaged, water-cooled, 30-ton, installed (condenser-water side separate)",Ea.,48000.00,38709.68,NID,chiller water cooled packaged 30 ton scroll condenser
+236416200060,23 HVAC,"Water chiller, packaged, water-cooled, 60-ton, installed (condenser-water side separate)",Ea.,85000.00,68548.39,NID,chiller water cooled packaged 60 ton scroll screw condenser
+263623100400,26 ELECTRICAL,"Automatic transfer switch (ATS), 400A, installed",Ea.,18000.00,14516.13,NID,ats automatic transfer switch 400 amp 400a generator changeover
 262816101100,26 ELECTRICAL,"Breaker, 3-phase, 100A, bolt-on, in existing panel, installed",Ea.,1150.00,927.42,NID,breaker circuit 3 phase three phase 100 amp 100a bolt-on panel
 262816100330,26 ELECTRICAL,"Breaker, 3-phase, 30A, bolt-on, in existing panel, installed",Ea.,460.00,370.97,NID,breaker circuit 3 phase three phase 30 amp 30a bolt-on panel
 262816100660,26 ELECTRICAL,"Breaker, 3-phase, 60A, bolt-on, in existing panel, installed",Ea.,720.00,580.65,NID,breaker circuit 3 phase three phase 60 amp 60a bolt-on panel
@@ -40,11 +49,22 @@ line_number,division,description,uom,unit_cost_hi,national_ohp,type,keywords
 260519500200,26 ELECTRICAL,"Feeder allowance (conduit + conductors + install), run 100+ LF",Ea.,8200.00,6612.90,NID,feeder allowance conduit conductors run over 100 lf long branch power
 260519500100,26 ELECTRICAL,"Feeder allowance (conduit + conductors + install), run 50-100 LF",Ea.,4900.00,3951.61,NID,feeder allowance conduit conductors run 50 100 lf medium branch power
 260519500050,26 ELECTRICAL,"Feeder allowance (conduit + conductors + install), run < 50 LF",Ea.,2600.00,2096.77,NID,feeder allowance conduit conductors run under 50 lf short branch power
+263213100100,26 ELECTRICAL,"Generator, diesel, 100 kW, incl. sub-base fuel tank, installed",Ea.,85000.00,68548.39,NID,generator diesel genset 100 kw standby emergency sub-base tank
+263213100250,26 ELECTRICAL,"Generator, diesel, 250 kW, incl. sub-base fuel tank, installed",Ea.,150000.00,120967.74,NID,generator diesel genset 250 kw standby emergency sub-base tank
+263213100500,26 ELECTRICAL,"Generator, diesel, 500 kW, incl. sub-base fuel tank, installed",Ea.,260000.00,209677.42,NID,generator diesel genset 500 kw standby emergency sub-base tank
+263213100750,26 ELECTRICAL,"Generator, diesel, 750 kW, incl. sub-base fuel tank, installed",Ea.,360000.00,290322.58,NID,generator diesel genset 750 kw standby emergency sub-base tank
 265113551010,26 ELECTRICAL,"LED troffer, recessed, 2'x4', 4,800 lumens, incl. lamps & mounting",Ea.,562.69,453.78,RSMEANS,led troffer fixture light luminaire recessed 2x4 4800 lumen lay-in
+262726300150,26 ELECTRICAL,"PDU, power distribution unit, floor-mount, 150 kVA, w/ distribution",Ea.,38000.00,30645.16,NID,pdu power distribution unit floor mount 150 kva data center
+262726300075,26 ELECTRICAL,"PDU, power distribution unit, floor-mount, 75 kVA, w/ distribution",Ea.,22000.00,17741.94,NID,pdu power distribution unit floor mount 75 kva data center
+262726300030,26 ELECTRICAL,"PDU, power distribution unit, rack-mount, metered, 30A 3-phase",Ea.,1800.00,1451.61,NID,pdu power distribution unit rack mount metered 30a 3 phase strip
 260505102140,26 ELECTRICAL,"Remove existing recessed lay-in troffer fixture, electrical demolition",Ea.,87.71,70.73,RSMEANS,remove demo demolition fixture troffer light recessed lay-in electrical
 604418327000,26 ELECTRICAL,"Removed fixture, lamp & ballast disposal / recycling",Ea.,14.88,12.00,NID,disposal recycling fixture lamp ballast universal waste removal
 262816201000,26 ELECTRICAL,"Safety disconnect switch, fused, NEMA 3R, 100A, installed",Ea.,1250.00,1008.06,NID,disconnect safety switch fused nema 3r 100 amp 100a weatherproof
 262816200600,26 ELECTRICAL,"Safety disconnect switch, fused, NEMA 3R, up to 60A, installed",Ea.,680.00,548.39,NID,disconnect safety switch fused nema 3r 60 amp 60a weatherproof
+263353100010,26 ELECTRICAL,"UPS, uninterruptible power supply, 10 kVA, incl. batteries, installed",Ea.,12000.00,9677.42,NID,ups uninterruptible power supply 10 kva battery backup double conversion
+263353100020,26 ELECTRICAL,"UPS, uninterruptible power supply, 20 kVA, incl. batteries, installed",Ea.,20000.00,16129.03,NID,ups uninterruptible power supply 20 kva battery backup double conversion
+263353100040,26 ELECTRICAL,"UPS, uninterruptible power supply, 40 kVA, incl. batteries, installed",Ea.,34000.00,27419.35,NID,ups uninterruptible power supply 40 kva battery backup double conversion
+263353100080,26 ELECTRICAL,"UPS, uninterruptible power supply, 80 kVA, incl. batteries, installed",Ea.,60000.00,48387.10,NID,ups uninterruptible power supply 80 kva battery backup double conversion
 262726200200,26 ELECTRICAL,"Wall switch, quiet type, single pole, 15A",Ea.,36.74,29.63,RSMEANS,switch wall single pole 15a quiet toggle device light
 260519901200,26 ELECTRICAL,"Wire, copper stranded, 600V, #12 THWN-THHN — branch & control",C.L.F.,176.99,142.73,RSMEANS,wire copper stranded thwn thhn 12 awg branch control conductor 600v
 271323130100,27 COMMUNICATIONS,"Fiber optic cable, 12-strand, single mode, backbone",L.F.,2.86,2.31,RSMEANS,fiber optic cable 12 strand single mode backbone

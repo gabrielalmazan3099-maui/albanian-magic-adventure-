@@ -212,6 +212,47 @@ ITEMS = [
     ("558930214000", "01 GENERAL REQUIREMENTS",
      "Testing, commissioning & calibration (per system/floor)", "Ea.", 496.00, "HI", "NID",
      "testing commissioning calibration startup verification"),
+
+    # ---- SUMMIT NID RATE CARD (recurring Summit/AF equipment) -------------
+    # Accepted market allowances for equipment that recurs on Haleakala Summit
+    # scopes. All NID (kickoff allowances, refined by vendor quotes). Stored as
+    # already-Maui values. Review/override any number and re-run this script.
+    ("236313100510", "23 HVAC",
+     "CRAC unit, computer-room A/C, air-cooled DX, 5-ton, installed w/ connections", "Ea.", 32000.00, "HI", "NID",
+     "crac cracu computer room air conditioner precision cooling 5 ton dx data equipment room"),
+    ("236313100715", "23 HVAC",
+     "CRAC unit, computer-room A/C, air-cooled DX, 7.5-ton, installed w/ connections", "Ea.", 42000.00, "HI", "NID",
+     "crac cracu computer room air conditioner precision cooling 7.5 ton dx data equipment room"),
+    ("236313101010", "23 HVAC",
+     "CRAC unit, computer-room A/C, air-cooled DX, 10-ton, installed w/ connections", "Ea.", 54000.00, "HI", "NID",
+     "crac cracu computer room air conditioner precision cooling 10 ton dx data equipment room"),
+    ("232900100240", "23 HVAC",
+     "Chilled-water bypass / control valve w/ actuator, 2\"-3\", installed", "Ea.", 2400.00, "HI", "NID",
+     "bypass control valve chilled water actuator 2 3 inch modulating hydronic"),
+    ("262816100330", "26 ELECTRICAL",
+     "Breaker, 3-phase, 30A, bolt-on, in existing panel, installed", "Ea.", 460.00, "HI", "NID",
+     "breaker circuit 3 phase three phase 30 amp 30a bolt-on panel"),
+    ("262816100660", "26 ELECTRICAL",
+     "Breaker, 3-phase, 60A, bolt-on, in existing panel, installed", "Ea.", 720.00, "HI", "NID",
+     "breaker circuit 3 phase three phase 60 amp 60a bolt-on panel"),
+    ("262816101100", "26 ELECTRICAL",
+     "Breaker, 3-phase, 100A, bolt-on, in existing panel, installed", "Ea.", 1150.00, "HI", "NID",
+     "breaker circuit 3 phase three phase 100 amp 100a bolt-on panel"),
+    ("262816200600", "26 ELECTRICAL",
+     "Safety disconnect switch, fused, NEMA 3R, up to 60A, installed", "Ea.", 680.00, "HI", "NID",
+     "disconnect safety switch fused nema 3r 60 amp 60a weatherproof"),
+    ("262816201000", "26 ELECTRICAL",
+     "Safety disconnect switch, fused, NEMA 3R, 100A, installed", "Ea.", 1250.00, "HI", "NID",
+     "disconnect safety switch fused nema 3r 100 amp 100a weatherproof"),
+    ("260519500050", "26 ELECTRICAL",
+     "Feeder allowance (conduit + conductors + install), run < 50 LF", "Ea.", 2600.00, "HI", "NID",
+     "feeder allowance conduit conductors run under 50 lf short branch power"),
+    ("260519500100", "26 ELECTRICAL",
+     "Feeder allowance (conduit + conductors + install), run 50-100 LF", "Ea.", 4900.00, "HI", "NID",
+     "feeder allowance conduit conductors run 50 100 lf medium branch power"),
+    ("260519500200", "26 ELECTRICAL",
+     "Feeder allowance (conduit + conductors + install), run 100+ LF", "Ea.", 8200.00, "HI", "NID",
+     "feeder allowance conduit conductors run over 100 lf long branch power"),
 ]
 
 

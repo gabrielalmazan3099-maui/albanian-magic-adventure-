@@ -16,6 +16,11 @@
 
 <style>
 :root {
+  /* The app commits to one bright palette on purpose. Pinning the scheme
+     stops the colour picker and slider from rendering dark on a phone that
+     is set to dark mode, where they would clash with the white cards. */
+  color-scheme: light;
+
   --sky: #87CEEB;
   --pink: #FF69B4;
   --mint: #00FF7F;

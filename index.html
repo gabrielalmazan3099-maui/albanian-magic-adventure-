@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="A playful Albanian word game for kids — characters, words, drawing and a matching game.">
+<meta name="theme-color" content="#87CEEB">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Albanian Magic">
+<title>🦅 Albanian Magic Adventure 🏖️</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<style>
+:root {
+  /* The app commits to one bright palette on purpose. Pinning the scheme
+     stops the colour picker and slider from rendering dark on a phone that
+     is set to dark mode, where they would clash with the white cards. */
+  color-scheme: light;
+
+  --sky: #87CEEB;
+  --pink: #FF69B4;
+  --mint: #00FF7F;
+  --gold: #FFD700;
+  --ink: #333;
+  --tabbar: calc(64px + env(safe-area-inset-bottom, 0px));
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, var(--sky), var(--pink), var(--mint));
+  background-attachment: fixed;
+  margin: 0;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
+  min-height: 100dvh;
+  text-align: center;
+  color: var(--ink);
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1 {
+  color: var(--gold);
+  text-shadow: 3px 3px var(--pink);
+  font-size: clamp(1.5rem, 7vw, 2.4rem);
+  margin: 14px 10px 6px;
+  animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+#stars {
+  font-size: clamp(1.3rem, 6vw, 2rem);
+  margin: 0 0 10px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0,0,0,.35);
+}
+
+#chosen {
+  font-size: 1rem;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0,0,0,.35);
+  min-height: 1.2em;
+  margin-bottom: 8px;
+}
+
+main {
+  padding: 0 10px calc(var(--tabbar) + 20px);
+}
+
+.section {
+  display: none;
+  padding: 18px 14px 24px;
+  background: rgba(255,255,255,.95);
+  border-radius: 26px;
+  margin: 0 auto;
+  max-width: 720px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.2);
+  animation: fadeIn .35s ease;
+}
+.section.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+h2 { margin-top: 0; font-size: clamp(1.2rem, 5.5vw, 1.6rem); }
+
+/* ---- Tap targets: everything below is >= 48px tall ---- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.character,
+.word,
+.btn {
+  font-family: inherit;
+  color: inherit;
+  border: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform .15s ease, background .2s ease;
+}
+
+.character {
+  background: #fff;
+  border-radius: 20px;
+  padding: 14px 8px;
+  min-height: 110px;
+  box-shadow: 0 5px 15px rgba(0,0,0,.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.character .face { font-size: 2.6rem; line-height: 1; }
+.character .name { font-size: 1rem; font-weight: 700; }
+.character .en { font-size: .8rem; opacity: .6; }
+.character[aria-pressed="true"] {
+  outline: 4px solid var(--pink);
+  outline-offset: -4px;
+}
+
+.word {
+  font-size: clamp(1.05rem, 4.5vw, 1.4rem);
+  padding: 16px 12px;
+  min-height: 64px;
+  background: #E0FFFF;
+  border-radius: 20px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.word .en { font-size: .8em; opacity: .6; }
+
+.btn {
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 14px 26px;
+  min-height: 48px;
+  margin: 8px 6px 0;
+  background: var(--pink);
+  color: #fff;
+  border-radius: 50px;
+  box-shadow: 0 6px 0 var(--gold);
+}
+.btn.ghost { background: #6b7280; box-shadow: 0 6px 0 #9ca3af; }
+
+.character:active,
+.word:active,
+.btn:active { transform: scale(.95); }
+
+@media (hover: hover) {
+  .character:hover { transform: scale(1.06); }
+  .word:hover { background: #B0FFFF; transform: scale(1.03); }
+  .btn:hover { transform: scale(1.05); }
+}
+
+/* ---- Drawing ---- */
+
+.canvas-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border: 6px solid var(--gold);
+  border-radius: 22px;
+  background: #fff;
+  overflow: hidden;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;   /* stop the page scrolling while a finger draws */
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+#colorPicker {
+  width: 72px;
+  height: 48px;
+  padding: 0;
+  border-radius: 14px;
+  border: 4px solid var(--pink);
+  background: none;
+  cursor: pointer;
+}
+#sizePicker { width: 130px; height: 48px; }
+
+/* ---- Game ---- */
+
+#gamePrompt { font-size: clamp(1.1rem, 5vw, 1.5rem); }
+#gameEmoji { font-size: 3.4rem; line-height: 1.2; }
+#gameOptions { display: grid; gap: 12px; }
+
+/* ---- Bottom tab bar (thumb-reachable on a phone) ---- */
+
+nav.tabs {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  background: rgba(255,255,255,.97);
+  box-shadow: 0 -4px 20px rgba(0,0,0,.18);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  z-index: 20;
+}
+nav.tabs button {
+  flex: 1;
+  min-height: 64px;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: .78rem;
+  font-weight: 700;
+  color: #6b7280;
+  cursor: pointer;
+  touch-action: manipulation;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 2px;
+}
+nav.tabs button .ico { font-size: 1.5rem; line-height: 1; }
+nav.tabs button[aria-selected="true"] { color: var(--pink); }
+nav.tabs button:active { background: #f3f4f6; }
+
+/* ---- Toast (replaces alert(), which freezes animations on iOS) ---- */
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--tabbar) + 16px);
+  transform: translate(-50%, 20px);
+  background: rgba(17,24,39,.94);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 14px 22px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+  z-index: 30;
+  max-width: 90vw;
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---- Confetti ---- */
+
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  top: -12px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 25;
+  animation: fall 2.8s linear forwards;
+}
+@keyframes fall {
+  to { transform: translateY(115dvh) rotate(720deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🦅 Albanian Magic Adventure 🏖️</h1>
+<div id="stars" aria-live="polite">⭐ 0</div>
+<div id="chosen"></div>
+
+<main>
+  <!-- CHARACTERS -->
+  <section id="characters" class="section" aria-labelledby="h-characters">
+    <h2 id="h-characters">Pick Your Magical Friend</h2>
+    <div class="grid" id="characterGrid"></div>
+  </section>
+
+  <!-- WORDS -->
+  <section id="words" class="section" aria-labelledby="h-words">
+    <h2 id="h-words">Learn Albanian Words</h2>
+    <div class="grid" id="wordGrid"></div>
+    <p id="voiceNote" hidden style="font-size:.85rem;opacity:.65"></p>
+  </section>
+
+  <!-- DRAWING -->
+  <section id="draw" class="section" aria-labelledby="h-draw">
+    <h2 id="h-draw">Draw Something Magical</h2>
+    <div class="tools">
+      <input type="color" id="colorPicker" value="#ff3ea5" aria-label="Pick a colour">
+      <input type="range" id="sizePicker" min="2" max="40" value="10" aria-label="Brush size">
+    </div>
+    <div class="canvas-wrap">
+      <canvas id="canvas" aria-label="Drawing area"></canvas>
+    </div>
+    <button class="btn ghost" id="undoBtn" type="button">Undo</button>
+    <button class="btn" id="clearBtn" type="button">Clear</button>
+  </section>
+
+  <!-- GAME -->
+  <section id="game" class="section" aria-labelledby="h-game">
+    <h2 id="h-game">🎮 Find the Word</h2>
+    <div id="gameEmoji" aria-hidden="true"></div>
+    <p id="gamePrompt" aria-live="polite"></p>
+    <div id="gameOptions"></div>
+  </section>
+</main>
+
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button type="button" role="tab" data-target="characters"><span class="ico" aria-hidden="true">🦅</span>Friends</button>
+  <button type="button" role="tab" data-target="words"><span class="ico" aria-hidden="true">🗣️</span>Words</button>
+  <button type="button" role="tab" data-target="draw"><span class="ico" aria-hidden="true">🎨</span>Draw</button>
+  <button type="button" role="tab" data-target="game"><span class="ico" aria-hidden="true">🎮</span>Game</button>
+</nav>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* ------------------------------------------------------------------ data */
+
+const CHARACTERS = [
+  { emoji: "🦅", sq: "Shqiponja", en: "Eagle" },
+  { emoji: "🐺", sq: "Ujku",      en: "Wolf"  },
+  { emoji: "🐻", sq: "Ariu",      en: "Bear"  },
+  { emoji: "🦊", sq: "Dhelpra",   en: "Fox"   }
+];
+
+const WORDS = [
+  { sq: "Deti",   en: "Sea",      emoji: "🌊" },
+  { sq: "Mali",   en: "Mountain", emoji: "⛰️" },
+  { sq: "Dielli", en: "Sun",      emoji: "☀️" },
+  { sq: "Hëna",   en: "Moon",     emoji: "🌙" },
+  { sq: "Ylli",   en: "Star",     emoji: "⭐" },
+  { sq: "Lulja",  en: "Flower",   emoji: "🌸" }
+];
+
+const $ = (sel) => document.querySelector(sel);
+
+/* ------------------------------------------------------ sound (no network)
+   The old build streamed a "ding" from a CDN: silent offline, and iOS will
+   not play an <audio> element that was not started by a tap. A tiny WebAudio
+   chime has neither problem. */
+
+let actx = null;
+function chime() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    actx = actx || new AC();
+    if (actx.state === "suspended") actx.resume();
+    const t0 = actx.currentTime;
+    [880, 1318.5].forEach((freq, i) => {
+      const at = t0 + i * 0.09;
+      const osc = actx.createOscillator();
+      const gain = actx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, at);
+      gain.gain.exponentialRampToValueAtTime(0.22, at + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.35);
+      osc.connect(gain).connect(actx.destination);
+      osc.start(at);
+      osc.stop(at + 0.4);
+    });
+  } catch (_) { /* sound is optional */ }
+}
+
+function buzz(ms) {
+  if (navigator.vibrate) { try { navigator.vibrate(ms); } catch (_) {} }
+}
+
+/* --------------------------------------------------------------- feedback */
+
+let toastTimer = null;
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 1600);
+}
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function confetti() {
+  if (reduceMotion) return;
+  const colors = ["gold", "#ff69b4", "#00e5ff", "#7CFC00"];
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < 18; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = (Math.random() * 100) + "vw";
+    c.style.background = colors[i % colors.length];
+    c.style.animationDelay = (Math.random() * 0.4) + "s";
+    frag.appendChild(c);
+    setTimeout(() => c.remove(), 3400);
+  }
+  document.body.appendChild(frag);
+}
+
+/* ------------------------------------------------------------ star counter */
+
+const store = {
+  get(key, fallback) {
+    try { const v = localStorage.getItem(key); return v === null ? fallback : v; }
+    catch (_) { return fallback; }          // private mode / storage disabled
+  },
+  set(key, value) {
+    try { localStorage.setItem(key, value); } catch (_) {}
+  }
+};
+
+let stars = parseInt(store.get("ama.stars", "0"), 10) || 0;
+
+function renderStars() { $("#stars").textContent = "⭐ " + stars; }
+
+function addStar() {
+  stars++;
+  store.set("ama.stars", String(stars));
+  renderStars();
+  chime();
+  buzz(20);
+  confetti();
+}
+
+/* ---------------------------------------------------------------- speech */
+
+let voices = [];
+function loadVoices() { voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; }
+if (window.speechSynthesis) {
+  loadVoices();
+  speechSynthesis.addEventListener("voiceschanged", loadVoices);
+}
+
+function pickVoice() {
+  // Albanian first; Italian is the closest common fallback for the vowels.
+  return voices.find(v => /^sq\b|^sq-/i.test(v.lang))
+      || voices.find(v => /^it\b|^it-/i.test(v.lang))
+      || null;
+}
+
+function speak(text) {
+  if (!window.speechSynthesis) return false;
+  const voice = pickVoice();
+  const u = new SpeechSynthesisUtterance(text);
+  if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = "sq-AL"; }
+  u.rate = 0.85;
+  try {
+    speechSynthesis.cancel();       // iOS wedges if an utterance is still queued
+    speechSynthesis.speak(u);
+    return true;
+  } catch (_) { return false; }
+}
+
+function updateVoiceNote() {
+  const note = $("#voiceNote");
+  if (!window.speechSynthesis) {
+    note.textContent = "This phone can't read the words out loud, but tapping still earns stars.";
+    note.hidden = false;
+    return;
+  }
+  const v = pickVoice();
+  if (!v) {
+    note.textContent = "No Albanian voice installed on this phone — the words are spelled out on screen.";
+    note.hidden = false;
+  } else {
+    note.hidden = true;
+  }
+}
+
+/* ------------------------------------------------------------ characters */
+
+function renderCharacters() {
+  const grid = $("#characterGrid");
+  grid.innerHTML = "";
+  const saved = store.get("ama.character", "");
+  CHARACTERS.forEach(c => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "character";
+    b.setAttribute("aria-pressed", String(c.sq === saved));
+    b.innerHTML =
+      '<span class="face" aria-hidden="true">' + c.emoji + '</span>' +
+      '<span class="name"></span>' +
+      '<span class="en"></span>';
+    b.querySelector(".name").textContent = c.sq;
+    b.querySelector(".en").textContent = c.en;
+    b.addEventListener("click", () => chooseCharacter(c));
+    grid.appendChild(b);
+  });
+}
+
+function chooseCharacter(c) {
+  store.set("ama.character", c.sq);
+  renderCharacters();
+  $("#chosen").textContent = "Your friend: " + c.emoji + " " + c.sq;
+  speak(c.sq);
+  toast("You chose " + c.emoji + " " + c.sq + "!");
+  addStar();
+}
+
+function renderChosen() {
+  const saved = store.get("ama.character", "");
+  const c = CHARACTERS.find(x => x.sq === saved);
+  $("#chosen").textContent = c ? "Your friend: " + c.emoji + " " + c.sq : "";
+}
+
+/* ----------------------------------------------------------------- words */
+
+function renderWords() {
+  const grid = $("#wordGrid");
+  grid.innerHTML = "";
+  WORDS.forEach(w => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "word";
+    b.innerHTML = '<span aria-hidden="true">' + w.emoji + '</span><span class="sq"></span><span class="en"></span>';
+    b.querySelector(".sq").textContent = w.sq;
+    b.querySelector(".en").textContent = "(" + w.en + ")";
+    b.addEventListener("click", () => { speak(w.sq); addStar(); });
+    grid.appendChild(b);
+  });
+}
+
+/* --------------------------------------------------------------- drawing
+   Pointer Events cover mouse, finger and stylus in one path. The old build
+   listened for mousedown/mousemove only, so the canvas did nothing at all on
+   a touchscreen. Strokes are kept as points so the picture survives a resize
+   or a rotation, and so Undo is possible. */
+
+const canvas = $("#canvas");
+const ctx = canvas.getContext("2d");
+let strokes = [];
+let current = null;
+
+function fitCanvas() {
+  const rect = canvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  canvas.width = Math.round(rect.width * dpr);
+  canvas.height = Math.round(rect.height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  redraw();
+}
+
+function redraw() {
+  const rect = canvas.getBoundingClientRect();
+  ctx.clearRect(0, 0, rect.width, rect.height);
+  strokes.forEach(drawStroke);
+}
+
+function drawStroke(s) {
+  if (!s.points.length) return;
+  ctx.strokeStyle = s.color;
+  ctx.lineWidth = s.size;
+  ctx.beginPath();
+  ctx.moveTo(s.points[0].x, s.points[0].y);
+  if (s.points.length === 1) {
+    ctx.lineTo(s.points[0].x + 0.01, s.points[0].y);   // a single tap = a dot
+  } else {
+    for (let i = 1; i < s.points.length; i++) ctx.lineTo(s.points[i].x, s.points[i].y);
+  }
+  ctx.stroke();
+}
+
+function pointFrom(e) {
+  const rect = canvas.getBoundingClientRect();
+  return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+}
+
+canvas.addEventListener("pointerdown", (e) => {
+  e.preventDefault();
+  try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+  current = {
+    id: e.pointerId,
+    color: $("#colorPicker").value,
+    size: parseInt($("#sizePicker").value, 10),
+    points: [pointFrom(e)]
+  };
+  strokes.push(current);
+  redraw();
+});
+
+canvas.addEventListener("pointermove", (e) => {
+  if (!current || e.pointerId !== current.id) return;
+  e.preventDefault();
+  // Coalesced events keep fast finger strokes smooth instead of jagged.
+  const events = (typeof e.getCoalescedEvents === "function") ? e.getCoalescedEvents() : [e];
+  (events.length ? events : [e]).forEach(ev => current.points.push(pointFrom(ev)));
+  redraw();
+});
+
+["pointerup", "pointercancel", "pointerleave"].forEach(type => {
+  canvas.addEventListener(type, (e) => {
+    if (current && e.pointerId === current.id) current = null;
+  });
+});
+
+$("#undoBtn").addEventListener("click", () => { strokes.pop(); redraw(); buzz(10); });
+$("#clearBtn").addEventListener("click", () => { strokes = []; redraw(); buzz(10); });
+
+let resizeTimer = null;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(fitCanvas, 120);
+});
+
+/* ------------------------------------------------------------------ game
+   The old prompt showed an Albanian word and offered the same Albanian words
+   as answers, so there was nothing to work out. Now the prompt is the picture
+   plus the English meaning and the answers are the Albanian words. */
+
+let target = null;
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function loadGame() {
+  const pool = WORDS.filter(w => !target || w.sq !== target.sq);
+  target = pool[Math.floor(Math.random() * pool.length)];
+
+  $("#gameEmoji").textContent = target.emoji;
+  $("#gamePrompt").textContent = 'Which word means "' + target.en + '"?';
+
+  const distractors = shuffle(WORDS.filter(w => w.sq !== target.sq)).slice(0, 2);
+  const options = shuffle(distractors.concat([target]));
+
+  const box = $("#gameOptions");
+  box.innerHTML = "";
+  options.forEach(w => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "word";
+    b.textContent = w.sq;
+    b.addEventListener("click", () => checkGame(w));
+    box.appendChild(b);
+  });
+}
+
+function checkGame(choice) {
+  if (choice.sq === target.sq) {
+    toast("Correct! " + target.emoji + " " + target.sq);
+    speak(target.sq);
+    addStar();
+    loadGame();
+  } else {
+    toast("Try again!");
+    buzz([15, 60, 15]);
+  }
+}
+
+/* -------------------------------------------------------------- sections */
+
+const tabs = Array.from(document.querySelectorAll("nav.tabs button"));
+
+function showSection(id) {
+  document.querySelectorAll(".section").forEach(s => s.classList.toggle("active", s.id === id));
+  tabs.forEach(t => t.setAttribute("aria-selected", String(t.dataset.target === id)));
+  store.set("ama.tab", id);
+  if (id === "draw") requestAnimationFrame(fitCanvas);
+  if (id === "words") updateVoiceNote();
+  window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+}
+
+tabs.forEach(t => t.addEventListener("click", () => showSection(t.dataset.target)));
+
+/* ------------------------------------------------------------------ boot */
+
+renderStars();
+renderCharacters();
+renderChosen();
+renderWords();
+loadGame();
+
+const startTab = store.get("ama.tab", "characters");
+showSection(tabs.some(t => t.dataset.target === startTab) ? startTab : "characters");
+
+// Some browsers only expose voices after the list has been requested once.
+setTimeout(() => { loadVoices(); updateVoiceNote(); }, 400);
+
+// Offline support. Skipped on file:// and on hosts without service workers
+// (the app still runs, it just won't survive going out of signal).
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
+</script>
+
+</body>
+</html>

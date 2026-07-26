@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Albanian Magic Adventure">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#87CEEB"/>
+      <stop offset="55%" stop-color="#FF69B4"/>
+      <stop offset="100%" stop-color="#00FF7F"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#sky)"/>
+  <polygon
+    points="256,80 306,196 432,210 338,294 364,418 256,354 148,418 174,294 80,210 206,196"
+    fill="#FFD700" stroke="#FF1493" stroke-width="16" stroke-linejoin="round"/>
+</svg>
